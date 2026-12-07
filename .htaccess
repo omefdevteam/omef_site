@@ -1,0 +1,17 @@
+Options -Indexes
+# OMEF Website - Apache Configuration
+
+RewriteEngine On
+
+# Clean URL rewrites
+RewriteRule ^privacy/?$ privacy.html [L]
+RewriteRule ^cookies/?$ cookies.html [L]
+RewriteRule ^terms/?$ terms.html [L]
+RewriteRule ^intellectual-property/?$ intellectual-property.html [L]
+RewriteRule ^legal-notice/?$ legal-notice.html [L]
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>

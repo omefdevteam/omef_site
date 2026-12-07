@@ -592,24 +592,9 @@
           submitBtn.innerHTML = originalBtnText;
           submitBtn.disabled = false;
         }
-        if (typeof showToast === 'function') {
-          showToast(
-            'Thank you for registering your interest!',
-            'Your registration has been submitted to <strong>enquiries@ourmotherearthfoundation.org</strong>. Our Kumasi 2027 Secretariat will review your interest and be in touch.',
-            'success',
-            10000
-          );
-        }
         if (feedback) {
-          feedback.style.display = 'flex';
-          feedback.innerHTML = `
-            <i class="fa-solid fa-circle-check" style="font-size: 1.4rem; color: var(--emerald-600, #059669); flex-shrink: 0; margin-top: 2px;"></i>
-            <div style="color: #064e3b;">
-              <strong style="color: #022c22; font-size: 1.05rem; display: block; margin-bottom: 4px;">Thank you for registering your interest!</strong>
-              Your details have been submitted directly to <strong style="color: var(--gold-600, #d97706);">enquiries@ourmotherearthfoundation.org</strong>. Our Kumasi 2027 Secretariat will review your interest and be in touch with delegate updates.
-            </div>
-          `;
-          feedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          feedback.style.display = 'none';
+          feedback.innerHTML = '';
         }
         form.reset();
       };

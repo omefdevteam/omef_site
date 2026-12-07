@@ -380,26 +380,9 @@ function initContactForm() {
       }
       form.reset();
 
-      // 1. Trigger the visible floating Toast Message
-      showToast(
-        'Thank you for contacting Our Mother Earth Foundation.',
-        'Your enquiry has been successfully submitted to <strong>enquiries@ourmotherearthfoundation.org</strong>. Our team will review your message and respond promptly.',
-        'success',
-        10000
-      );
-
-      // 2. Also populate the in-page alert area
+      // Clear any prior alert/feedback above the form
       if (feedbackArea) {
-        feedbackArea.innerHTML = `
-          <div style="margin-bottom: 24px; padding: 18px 24px 18px 20px; border-radius: var(--radius-md, 12px); background: #064e3b; border: 1.5px solid rgba(52, 211, 153, 0.5); border-left: 6px solid var(--emerald-400, #34d399); color: #ffffff; display: flex; gap: 14px; align-items: flex-start; line-height: 1.55; box-shadow: 0 4px 14px rgba(6, 78, 59, 0.5);">
-            <i class="fa-solid fa-circle-check" style="font-size: 1.45rem; color: var(--emerald-400, #34d399); flex-shrink: 0; margin-top: 2px;"></i>
-            <div>
-              <strong style="color: #ffffff; font-size: 1.05rem; display: block; margin-bottom: 5px;">Thank you for contacting Our Mother Earth Foundation.</strong>
-              <span style="color: rgba(255, 255, 255, 0.94); font-size: 0.95rem;">Your enquiry has been successfully submitted to <strong style="color: var(--gold-400, #fbbf24);">enquiries@ourmotherearthfoundation.org</strong>. Our team will review your message and respond promptly.</span>
-            </div>
-          </div>
-        `;
-        feedbackArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        feedbackArea.innerHTML = '';
       }
     };
 
