@@ -1,0 +1,40 @@
+name: PR checks
+
+on:
+  pull_request:
+    branches: [dev, staging, prod]
+
+permissions:
+  contents: read
+
+jobs:
+  branch-flow:
+    name: Branch flow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce Development → Staging → Production
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          echo "PR: $HEAD → $BASE"
+          if [ "$BASE" = "staging" ] && [ "$HEAD" != "dev" ]; then
+            echo "::error::PRs into 'staging' must come from 'dev' (got '$HEAD')."
+            exit 1
+          fi
+          if [ "$BASE" = "prod" ] && [ "$HEAD" != "staging" ]; then
+            echo "::error::PRs into 'prod' must come from 'staging' (got '$HEAD')."
+            exit 1
+          fi
+          echo "Branch flow OK."
+
+  site-checks:
+    name: Site checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check for broken local links and assets
+        run: python3 .github/scripts/check_site.py
