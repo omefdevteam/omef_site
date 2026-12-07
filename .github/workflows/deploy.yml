@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check FTP secrets are configured
+      - name: Check FTP secrets and prepare host
         id: secrets
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -35,19 +35,33 @@ jobs:
             echo "ready=false" >> "$GITHUB_OUTPUT"
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
+            # When connecting by IP, map GoDaddy's TLS cert hostname locally so strict FTPS works without DNS
+            if [[ "$FTP_SERVER" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "$FTP_SERVER omef.prod.phx3.secureserver.net" | sudo tee -a /etc/hosts > /dev/null
+              echo "host=omef.prod.phx3.secureserver.net" >> "$GITHUB_OUTPUT"
+            else
+              echo "host=$FTP_SERVER" >> "$GITHUB_OUTPUT"
+            fi
           fi
 
       - name: Upload site via FTPS
         if: steps.secrets.outputs.ready == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          server: ${{ steps.secrets.outputs.host }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
-          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+          security: strict
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
           exclude: |
             **/.git*
             **/.git*/**
             .github/**
+            .env
+            .well-known/**
+            cgi-bin/**
+            omefci/**
+            omef_site.zip
+            .ftpquota
             scratch_css_colors.py
